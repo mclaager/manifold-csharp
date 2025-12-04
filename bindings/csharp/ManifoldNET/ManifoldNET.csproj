@@ -20,7 +20,7 @@
 
   <!--Package-->
   <PropertyGroup Condition="$(Configuration.Contains('MeshExport'))">
-    <PackageId>ManifoldNET.MeshIO</PackageId>
+    <PackageId>mlaager-manifold-io-latest</PackageId>
   </PropertyGroup>
   <PropertyGroup>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
@@ -74,7 +74,11 @@
   </ItemGroup>
 
   <ItemGroup Condition="$(Configuration.Contains('MeshExport'))">
-    <Content Include="runtimes/win-x64/native/assimp-vc143-mt.dll">
+	  <Content Include="runtimes/win-x64/native/manifold.dll">
+		  <PackagePath>runtimes/win-x64/native</PackagePath>
+		  <Pack>true</Pack>
+	  </Content>
+	  <Content Include="runtimes/win-x64/native/assimp-vc143-mt.dll">
       <PackagePath>runtimes/win-x64/native</PackagePath>
       <Pack>true</Pack>
     </Content>

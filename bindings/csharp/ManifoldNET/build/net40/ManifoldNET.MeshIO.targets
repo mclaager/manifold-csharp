@@ -25,6 +25,11 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(_IsWindows)' == 'true'">
+		<Content Include="$(MSBuildThisFileDirectory)..\..\runtimes\$(_NativeRuntime)\native\manifold.dll">
+			<Link>%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+			<Visible>False</Visible>
+		</Content>
 		<Content Include="$(MSBuildThisFileDirectory)..\..\runtimes\$(_NativeRuntime)\native\manifoldc.dll">
 			<Link>%(Filename)%(Extension)</Link>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
