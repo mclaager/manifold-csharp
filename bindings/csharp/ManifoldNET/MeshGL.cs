@@ -68,14 +68,14 @@ public sealed unsafe class MeshGL : ManifoldObject
     private readonly bool _cOwner;
 
     /// <summary>
-    /// Delegate that returns a float value.
+    /// Delegate that returns a double value.
     /// </summary>
     /// <param name="x">X value.</param>
     /// <param name="y">Y value.</param>
     /// <param name="z">Z value.</param>
     /// <returns></returns>
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    public delegate float SdfDelegate(float x, float y, float z);
+    public delegate double SdfDelegate(double x, double y, double z);
 
     /// <summary>
     /// Initializes a new instance of <see cref="MeshGL"/>.
@@ -119,7 +119,7 @@ public sealed unsafe class MeshGL : ManifoldObject
                 Marshal.AllocHGlobal((int)manifold_meshgl_size()),
                 vertProperties,
                 (ulong)vertProperties.Length / numProp,
-                numProp,
+                (ulong)numProp,
                 triVerts,
                 (ulong)triVerts.Length / 3
             );
@@ -130,7 +130,7 @@ public sealed unsafe class MeshGL : ManifoldObject
                 Marshal.AllocHGlobal((int)manifold_meshgl_size()),
                 vertProperties,
                 (ulong)vertProperties.Length / numProp,
-                numProp,
+                (ulong)numProp,
                 triVerts,
                 (ulong)triVerts.Length / 3,
                 halfedgeTangent
@@ -152,14 +152,14 @@ public sealed unsafe class MeshGL : ManifoldObject
     /// <param name="boundingBox"></param>
     /// <param name="edgeLength"></param>
     /// <param name="level"></param>
-    /// <param name="seq"></param>
+    /// <param name="tolerance"></param>
     /// <returns></returns>
     public static MeshGL LevelSet(
         SdfDelegate sdf,
         BoundingBox boundingBox,
-        float edgeLength,
-        float level,
-        bool seq
+        double edgeLength,
+        double level,
+        double tolerance
     )
     {
         return new MeshGL(
@@ -169,7 +169,7 @@ public sealed unsafe class MeshGL : ManifoldObject
                 boundingBox.GetPointer(),
                 edgeLength,
                 level,
-                seq
+                tolerance
             )
         );
     }

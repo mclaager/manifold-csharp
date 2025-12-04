@@ -17,7 +17,8 @@ public sealed class CrossSectionArray : ManifoldObject
             manifold_cross_section_empty_vec(
                 Marshal.AllocHGlobal((int)manifold_cross_section_vec_size())
             )
-        ) { }
+        )
+    { }
 
     /// <summary>
     /// Constructs <see cref="CrossSectionArray"/>
@@ -29,7 +30,8 @@ public sealed class CrossSectionArray : ManifoldObject
                 Marshal.AllocHGlobal((int)manifold_cross_section_vec_size()),
                 (ulong)sz
             )
-        ) { }
+        )
+    { }
 
     /// <summary>
     /// Create a <see cref="CrossSectionArray"/> by <see cref="IReadOnlyList{CrossSection}"/>
@@ -61,8 +63,8 @@ public sealed class CrossSectionArray : ManifoldObject
     /// <returns></returns>
     public CrossSection this[int index]
     {
-        get => CrossSectionOp(memory => manifold_cross_section_vec_get(memory, _pointer, index));
-        set => manifold_cross_section_vec_set(_pointer, index, value.GetPointer());
+        get => CrossSectionOp(memory => manifold_cross_section_vec_get(memory, _pointer, (ulong)index));
+        set => manifold_cross_section_vec_set(_pointer, (ulong)index, value.GetPointer());
     }
 
     /// <summary>

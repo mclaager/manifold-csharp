@@ -18,7 +18,8 @@ public sealed class CrossSection : ManifoldObject
     public CrossSection()
         : base(
             manifold_cross_section_empty(Marshal.AllocHGlobal((int)manifold_cross_section_size()))
-        ) { }
+        )
+    { }
 
     internal CrossSection(IntPtr ptr)
         : base(ptr) { }
@@ -35,7 +36,8 @@ public sealed class CrossSection : ManifoldObject
                 simplePolygon.GetPointer(),
                 fillRule
             )
-        ) { }
+        )
+    { }
 
     /// <summary>
     /// The cross-section <see cref="CrossSection"/> of the multiple polygon<see cref="SimplePolygon"/>
@@ -49,7 +51,8 @@ public sealed class CrossSection : ManifoldObject
                 manifoldPolygons.GetPointer(),
                 fr
             )
-        ) { }
+        )
+    { }
 
     /// <summary>
     /// Area.
@@ -59,12 +62,12 @@ public sealed class CrossSection : ManifoldObject
     /// <summary>
     /// Number of vertices.
     /// </summary>
-    public int VerticesNumber => manifold_cross_section_num_vert(_pointer);
+    public ulong VerticesNumber => manifold_cross_section_num_vert(_pointer);
 
     /// <summary>
     /// Number of contours.
     /// </summary>
-    public int ContourNumber => manifold_cross_section_num_contour(_pointer);
+    public ulong ContourNumber => manifold_cross_section_num_contour(_pointer);
 
     /// <summary>
     /// Is empty of this <see cref="CrossSection"/>
@@ -117,7 +120,7 @@ public sealed class CrossSection : ManifoldObject
     /// True makes a square center in (0,0),
     /// False makes start point is (0,0).</param>
     /// <returns>New <see cref="CrossSection"/>.</returns>
-    public static CrossSection Square(float x, float y, bool center = true)
+    public static CrossSection Square(double x, double y, bool center = true)
     {
         return CrossSectionOp(memory =>
             manifold_cross_section_square(memory, x, y, center ? 1 : 0)
@@ -201,7 +204,7 @@ public sealed class CrossSection : ManifoldObject
     /// <param name="x"></param>
     /// <param name="y"></param>
     /// <returns></returns>
-    public CrossSection Translate(float x, float y)
+    public CrossSection Translate(double x, double y)
     {
         return CrossSectionOp(memory => manifold_cross_section_translate(memory, _pointer, x, y));
     }
@@ -211,7 +214,7 @@ public sealed class CrossSection : ManifoldObject
     /// </summary>
     /// <param name="degrees"></param>
     /// <returns></returns>
-    public CrossSection Rotate(float degrees)
+    public CrossSection Rotate(double degrees)
     {
         return CrossSectionOp(memory => manifold_cross_section_rotate(memory, _pointer, degrees));
     }
@@ -222,7 +225,7 @@ public sealed class CrossSection : ManifoldObject
     /// <param name="x"></param>
     /// <param name="y"></param>
     /// <returns></returns>
-    public CrossSection Scale(float x, float y)
+    public CrossSection Scale(double x, double y)
     {
         ulong size = manifold_cross_section_size();
         var memory = Marshal.AllocHGlobal((int)size);
@@ -237,7 +240,7 @@ public sealed class CrossSection : ManifoldObject
     /// <param name="axisX"></param>
     /// <param name="axisY"></param>
     /// <returns></returns>
-    public CrossSection Mirror(float axisX, float axisY)
+    public CrossSection Mirror(double axisX, double axisY)
     {
         var size = manifold_cross_section_size();
         var memory = Marshal.AllocHGlobal((int)size);

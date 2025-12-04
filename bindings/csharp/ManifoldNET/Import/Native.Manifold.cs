@@ -13,16 +13,17 @@ internal static unsafe partial class Native
     public static extern IntPtr manifold_tetrahedron(IntPtr mem);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    public delegate float SdfContextDelegate(float x, float y, float z, IntPtr ctx);
+    public delegate double SdfContextDelegate(double x, double y, double z, IntPtr ctx);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_level_set(
         IntPtr mem,
         MeshGL.SdfDelegate sdf,
         IntPtr bounds,
-        float edge_length,
-        float level,
-        bool seq
+        double edge_length,
+        double level,
+        double tolerance
+    //IntPtr ctx
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
@@ -30,28 +31,10 @@ internal static unsafe partial class Native
         IntPtr mem,
         MeshGL.SdfDelegate sdf,
         IntPtr bounds,
-        float edge_length,
-        float level
-    );
-
-    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_level_set_context(
-        IntPtr mem,
-        SdfContextDelegate sdf,
-        IntPtr bounds,
-        float edge_length,
-        float level,
-        IntPtr ctx
-    );
-
-    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_level_set_seq_context(
-        IntPtr mem,
-        SdfContextDelegate sdf,
-        IntPtr bounds,
-        float edge_length,
-        float level,
-        IntPtr ctx
+        double edge_length,
+        double level,
+        double tolerance
+    //IntPtr ctx
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
@@ -60,20 +43,20 @@ internal static unsafe partial class Native
 
     #region Base geometry
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_cube(IntPtr mem, float x, float y, float z, int center);
+    public static extern IntPtr manifold_cube(IntPtr mem, double x, double y, double z, int center);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_cylinder(
         IntPtr mem,
-        float height,
-        float radius_low,
-        float radius_high,
+        double height,
+        double radius_low,
+        double radius_high,
         int circular_segments,
         int center
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_sphere(IntPtr mem, float radius, int circular_segments);
+    public static extern IntPtr manifold_sphere(IntPtr mem, double radius, int circular_segments);
     #endregion
 
     #region Feature geometry
@@ -82,7 +65,7 @@ internal static unsafe partial class Native
         IntPtr mem,
         IntPtr mesh,
         ref int half_edges,
-        float[] smoothness,
+        double[] smoothness,
         int n_edges
     );
 
@@ -93,15 +76,18 @@ internal static unsafe partial class Native
     public static extern IntPtr manifold_extrude(
         IntPtr mem,
         IntPtr cs,
-        float height,
+        double height,
         int slices,
-        float twist_degrees,
-        float scale_x,
-        float scale_y
+        double twist_degrees,
+        double scale_x,
+        double scale_y
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_revolve(IntPtr mem, IntPtr cs, int circular_segments);
+    public static extern IntPtr manifold_revolve(IntPtr mem,
+        IntPtr cs,
+        int circular_segments,
+        double revolve_degrees);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_compose(IntPtr mem, IntPtr ms);
@@ -127,31 +113,41 @@ internal static unsafe partial class Native
     public static extern ManifoldError manifold_status(IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int manifold_num_vert(IntPtr m);
+    public static extern ulong manifold_num_vert(IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int manifold_num_edge(IntPtr m);
+    public static extern ulong manifold_num_edge(IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int manifold_num_tri(IntPtr m);
+    public static extern ulong manifold_num_tri(IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern int manifold_genus(IntPtr m);
 
+
+    //[DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    //public static extern ManifoldProperties manifold_get_properties(IntPtr m);
+
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern ManifoldProperties manifold_get_properties(IntPtr m);
+    public static extern double manifold_surface_area(IntPtr m);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern double manifold_volume(IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_bounding_box(IntPtr mem, IntPtr m);
 
+    //[DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    //public static extern float manifold_precision(IntPtr m);
+
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern float manifold_precision(IntPtr m);
+    public static extern double manifold_epsilon(IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint manifold_reserve_ids(uint n);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    public delegate void PropertiesDelegate(ref float new_prop, Vector3 position, IntPtr old_prop);
+    public delegate void PropertiesDelegate(ref double new_prop, Vector3 position, IntPtr old_prop);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_set_properties(
@@ -212,24 +208,24 @@ internal static unsafe partial class Native
         IntPtr mem_first,
         IntPtr mem_second,
         IntPtr m,
-        float normal_x,
-        float normal_y,
-        float normal_z,
-        float offset
+        double normal_x,
+        double normal_y,
+        double normal_z,
+        double offset
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_trim_by_plane(
         IntPtr mem,
         IntPtr m,
-        float normal_x,
-        float normal_y,
-        float normal_z,
-        float offset
+        double normal_x,
+        double normal_y,
+        double normal_z,
+        double offset
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_slice(IntPtr mem, IntPtr m, float height);
+    public static extern IntPtr manifold_slice(IntPtr mem, IntPtr m, double height);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_project(IntPtr mem, IntPtr m);
@@ -244,34 +240,34 @@ internal static unsafe partial class Native
     public static extern IntPtr manifold_hull_pts(IntPtr mem, [In] Vector3[] ps, ulong length);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_translate(IntPtr mem, IntPtr m, float x, float y, float z);
+    public static extern IntPtr manifold_translate(IntPtr mem, IntPtr m, double x, double y, double z);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_rotate(IntPtr mem, IntPtr m, float x, float y, float z);
+    public static extern IntPtr manifold_rotate(IntPtr mem, IntPtr m, double x, double y, double z);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_scale(IntPtr mem, IntPtr m, float x, float y, float z);
+    public static extern IntPtr manifold_scale(IntPtr mem, IntPtr m, double x, double y, double z);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_transform(
         IntPtr mem,
         IntPtr m,
-        float x1,
-        float y1,
-        float z1,
-        float x2,
-        float y2,
-        float z2,
-        float x3,
-        float y3,
-        float z3,
-        float x4,
-        float y4,
-        float z4
+        double x1,
+        double y1,
+        double z1,
+        double x2,
+        double y2,
+        double z2,
+        double x3,
+        double y3,
+        double z3,
+        double x4,
+        double y4,
+        double z4
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_mirror(IntPtr mem, IntPtr m, float nx, float ny, float nz);
+    public static extern IntPtr manifold_mirror(IntPtr mem, IntPtr m, double nx, double ny, double nz);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_warp(

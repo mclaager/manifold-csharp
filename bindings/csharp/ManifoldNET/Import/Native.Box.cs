@@ -2,17 +2,17 @@
 
 internal static unsafe partial class Native
 {
-    private const string DllName = "manifoldc";
+    private const string DllName = "manifoldc.dll";
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_box(
         IntPtr mem,
-        float x1,
-        float y1,
-        float z1,
-        float x2,
-        float y2,
-        float z2
+        double x1,
+        double y1,
+        double z1,
+        double x2,
+        double y2,
+        double z2
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
@@ -28,16 +28,16 @@ internal static unsafe partial class Native
     public static extern Vector3 manifold_box_center(IntPtr b);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern float manifold_box_scale(IntPtr b);
+    public static extern double manifold_box_scale(IntPtr b);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int manifold_box_contains_pt(IntPtr b, float a, float y, float z);
+    public static extern int manifold_box_contains_pt(IntPtr b, double a, double y, double z);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern int manifold_box_contains_box(IntPtr a, IntPtr b);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void manifold_box_include_pt(IntPtr b, float x, float y, float z);
+    public static extern void manifold_box_include_pt(IntPtr b, double x, double y, double z);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_box_union(IntPtr mem, IntPtr a, IntPtr b);
@@ -46,34 +46,34 @@ internal static unsafe partial class Native
     public static extern IntPtr manifold_box_transform(
         IntPtr mem,
         IntPtr b,
-        float x1,
-        float y1,
-        float z1,
-        float x2,
-        float y2,
-        float z2,
-        float x3,
-        float y3,
-        float z3,
-        float x4,
-        float y4,
-        float z4
+        double x1,
+        double y1,
+        double z1,
+        double x2,
+        double y2,
+        double z2,
+        double x3,
+        double y3,
+        double z3,
+        double x4,
+        double y4,
+        double z4
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_box_translate(
         IntPtr mem,
         IntPtr b,
-        float x,
-        float y,
-        float z
+        double x,
+        double y,
+        double z
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_box_mul(IntPtr mem, IntPtr b, float x, float y, float z);
+    public static extern IntPtr manifold_box_mul(IntPtr mem, IntPtr b, double x, double y, double z);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int manifold_box_does_overlap_pt(IntPtr b, float x, float y, float z);
+    public static extern int manifold_box_does_overlap_pt(IntPtr b, double x, double y, double z);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern int manifold_box_does_overlap_box(IntPtr a, IntPtr b);

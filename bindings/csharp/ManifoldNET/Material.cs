@@ -8,15 +8,18 @@ namespace ManifoldNET;
 /// </summary>
 public sealed class Material : ManifoldObject
 {
-    private float _roughness = 0.2f;
-    private float _metalness = 1f;
-    private Vector4[]? _vertColor;
-    private Vector4 _color = new(1f, 1f, 1f, 1f);
+    private double _roughness = 0.2f;
+    private double _metalness = 1f;
+    private Vector3 _color = new(1f, 1f, 1f);
+    private double alpha = 1f;
+    private int normalIdx = -1;
+    private int colorIdx = -1;
+    private int alphaIdx = -1;
 
     /// <summary>
     /// Roughness value between 0 (shiny) and 1 (matte)..
     /// </summary>
-    public float Roughness
+    public double Roughness
     {
         get => _roughness;
         set
@@ -29,7 +32,7 @@ public sealed class Material : ManifoldObject
     /// <summary>
     /// Metalness value, generally either 0 (dielectric) or 1 (metal).
     /// </summary>
-    public float Metalness
+    public double Metalness
     {
         get => _metalness;
         set
@@ -42,7 +45,7 @@ public sealed class Material : ManifoldObject
     /// <summary>
     /// Color (RGBA) multiplier to apply to the whole mesh (each value between 0 and 1).
     /// </summary>
-    public Vector4 Color
+    public Vector3 Color
     {
         get => _color;
         set
@@ -53,38 +56,58 @@ public sealed class Material : ManifoldObject
     }
 
     /// <summary>
-    /// Optional: If non-empty, must match Mesh.vertPos. Provides an RGBA color
-    /// for each vertex, linearly interpolated across triangles. Colors are
-    /// linear, not sRGB. Only used with Mesh export, not MeshGL.
+    /// Alpha multiplier to apply to the whole mesh (each value between 0 and 1).
     /// </summary>
-    public Vector4[]? VertColor
+    public double Alpha
     {
-        get => _vertColor;
+        get => alpha;
         set
         {
-            _vertColor = value;
-            if (value == null)
-            {
-                manifold_material_set_vert_color(_pointer, null, 0);
-            }
-            else
-            {
-                manifold_material_set_vert_color(_pointer, value, (ulong)value.Length);
-            }
+            alpha = value;
         }
     }
 
     /// <summary>
-    /// For MeshGL export, gives the property indicies where the normal channels
-    /// can be found. Must be >= 3, since the first three are position.
+    /// Gives the property index where the first normal channel
+    /// can be found. 0 indicates the first three property channels following
+    /// position. A negative value does not save normals.
     /// </summary>
-    private IntVector3 normalChannels { get; set; } = new(-1, -1, -1);
+    public int NormalIdx
+    {
+        get => normalIdx;
+        set
+        {
+            normalIdx = value;
+        }
+    }
 
     /// <summary>
-    /// For MeshGL export, gives the property indicies where the color channels
-    /// can be found. Any index &lt; 0 will output all 1.0 for that channel.
+    /// Gives the property index where the first color channel
+    /// can be found. 0 indicates the first three property channels following
+    /// position. A negative value does not save vertex colors.
     /// </summary>
-    private IntVector3 colorChannels { get; set; } = new(-1, -1, -1);
+    public int ColorIdx
+    {
+        get => colorIdx;
+        set
+        {
+            colorIdx = value;
+        }
+    }
+
+    /// <summary>
+    /// Gives the property index where the alpha channel
+    /// can be found. 0 indicates the first property channel following
+    /// position. A negative value does not save vertex alpha.
+    /// </summary>
+    public int AlphaIdx
+    {
+        get => alphaIdx;
+        set
+        {
+            alphaIdx = value;
+        }
+    }
 
     /// <summary>
     /// Initializes a new <see cref="Material"/> instance of <see cref="Material"/> struct.

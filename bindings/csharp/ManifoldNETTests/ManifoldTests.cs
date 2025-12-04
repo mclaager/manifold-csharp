@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 
 namespace ManifoldNETTests;
 
@@ -15,7 +14,7 @@ public class ManifoldTests
         Assert.NotNull(manifold);
         Assert.NotNull(manifold.MeshGL);
         AssertCubeTrianglesCount(manifold);
-        Assert.Equal(volumn, manifold.Properties.volume);
+        Assert.Equal(volumn, manifold.GetVolume());
     }
 
     [Theory]
@@ -54,8 +53,8 @@ public class ManifoldTests
         Assert.NotNull(manifold);
         Assert.NotNull(manifold.MeshGL);
         Assert.Equal(ManifoldError.NoError, manifold.Status);
-        Assert.Equal(1f, manifold.Properties.volume);
-        Assert.Equal(6f, manifold.Properties.surface_area);
+        Assert.Equal(1f, manifold.GetVolume());
+        Assert.Equal(6f, manifold.GetSurfaceArea());
 
         AssertCubeTrianglesCount(manifold);
     }
@@ -78,7 +77,7 @@ public class ManifoldTests
     public void Revolve()
     {
         CrossSection section = CrossSection.Circle(1.1f, 1);
-        Manifold manifold = Manifold.Revolve(section.Polygons(), 1);
+        Manifold manifold = Manifold.Revolve(section.Polygons(), 1, 90);
 
         Assert.NotNull(manifold);
         Assert.NotNull(manifold.MeshGL);
@@ -114,7 +113,7 @@ public class ManifoldTests
         Assert.Equal(12, manifold.MeshGL.TriangleNumber);
         Assert.Equal(8, manifold.MeshGL.VerticesNumber);
 
-        Assert.Equal(12, manifold.TriangleNumber);
-        Assert.Equal(8, manifold.VerticesNumber);
+        Assert.Equal(12, (int)manifold.TriangleNumber);
+        Assert.Equal(8, (int)manifold.VerticesNumber);
     }
 }

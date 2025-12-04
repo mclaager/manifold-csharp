@@ -93,6 +93,6 @@ public class MeshGLTests
 
         Manifold manifold = Manifold.Create(meshGL);
         Assert.Equal(ManifoldError.NoError, manifold.Status);
-        Assert.Equal(1, manifold.Properties.volume);
+        Assert.Equal(1, manifold.GetVolume());
     }
 }

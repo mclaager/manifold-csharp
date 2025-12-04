@@ -5,18 +5,18 @@
 /// </summary>
 /// <param name="x"></param>
 /// <param name="y"></param>
-public struct Vector2(float x, float y)
+public struct Vector2(double x, double y)
 {
     /// <summary>
     /// X value.
     /// </summary>
-    public float x = x;
+    public double x = x;
 
     /// <summary>
     /// Y value.
     /// </summary>
-    public float y = y;
+    public double y = y;
 
     /// <inheritdoc/>
-    public readonly override string ToString() => $"{nameof(Vector3)}:{{x:{x}, y:{y}}}";
+    public readonly override string ToString() => $"{nameof(Vector2)}:{{x:{x}, y:{y}}}";
 }

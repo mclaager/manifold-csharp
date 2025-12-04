@@ -18,7 +18,8 @@ public sealed class SimplePolygon : ManifoldObject
                 manifoldVec2sArray,
                 (ulong)manifoldVec2sArray.Length
             )
-        ) { }
+        )
+    { }
 
     /// <summary>
     /// Initializes a new instance of <see cref="SimplePolygon"/>.
@@ -36,7 +37,7 @@ public sealed class SimplePolygon : ManifoldObject
     /// </summary>
     /// <param name="idx">Index.</param>
     /// <returns>Returns <see cref="Vector2"/></returns>
-    public Vector2 this[int idx] => manifold_simple_polygon_get_point(_pointer, idx);
+    public Vector2 this[ulong idx] => manifold_simple_polygon_get_point(_pointer, idx);
 
     ///<inheritdoc/>
     protected override void Delete(IntPtr pointer) => manifold_delete_simple_polygon(pointer);

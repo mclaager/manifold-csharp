@@ -42,7 +42,7 @@ public class ExportOptions : ManifoldObject
     /// Initializes a new instance of <see cref="ExportOptions"/> struct.
     /// </summary>
     public ExportOptions()
-        : base(manifold_export_options(Marshal.AllocHGlobal((int)manifold_material_size())))
+        : base(manifold_export_options(Marshal.AllocHGlobal((int)manifold_export_options_size())))
     {
         _material = new Material();
         manifold_export_options_set_material(_pointer, _material.GetPointer());

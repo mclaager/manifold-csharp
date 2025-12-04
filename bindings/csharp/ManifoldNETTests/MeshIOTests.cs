@@ -18,7 +18,7 @@ public class MeshIOTests
         Manifold cube = Manifold.Cube(1, 1, 1);
         var options = new ExportOptions()
         {
-            Material = new Material() { Color = new Vector4(0.2f, 0.2f, 0.2f, 1) }
+            Material = new Material() { Color = new Vector3(0.2f, 0.2f, 0.2f) }
         };
 
         // Assert.

@@ -78,7 +78,7 @@ internal static unsafe partial class Native
     public static extern uint* manifold_meshgl_run_original_id(IntPtr mem, IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern uint* manifold_meshgl_run_transform(IntPtr mem, IntPtr m);
+    public static extern float* manifold_meshgl_run_transform(IntPtr mem, IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint* manifold_meshgl_face_id(IntPtr mem, IntPtr m);

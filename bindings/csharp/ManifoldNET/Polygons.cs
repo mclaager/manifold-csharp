@@ -37,7 +37,7 @@ public sealed class Polygons : ManifoldObject
     /// <summary>
     /// <see cref="Vector2"/> count of <see cref="SimplePolygon"/>.
     /// </summary>
-    public int VecCountOfSimplePolygon(int idxOfPolygons) =>
+    public int VecCountOfSimplePolygon(ulong idxOfPolygons) =>
         (int)manifold_polygons_simple_length(_pointer, idxOfPolygons);
 
     /// <summary>
@@ -45,7 +45,7 @@ public sealed class Polygons : ManifoldObject
     /// </summary>
     /// <param name="idx"></param>
     /// <returns></returns>
-    public unsafe SimplePolygon GetSimplePolygon(int idx)
+    public unsafe SimplePolygon GetSimplePolygon(ulong idx)
     {
         ulong size = manifold_simple_polygon_size();
         IntPtr mem = Marshal.AllocHGlobal((int)size);
@@ -62,7 +62,7 @@ public sealed class Polygons : ManifoldObject
     /// <param name="simplePolygonIdx"><see cref="SimplePolygon"/> index of this.</param>
     /// <param name="pointIdxOfSimplePolygon"><see cref="Vector2"/> index of <see cref="SimplePolygon"/>.</param>
     /// <returns><see cref="Vector2"/> needed.</returns>
-    public Vector2 GetPoint(int simplePolygonIdx, int pointIdxOfSimplePolygon)
+    public Vector2 GetPoint(ulong simplePolygonIdx, ulong pointIdxOfSimplePolygon)
     {
         return manifold_polygons_get_point(_pointer, simplePolygonIdx, pointIdxOfSimplePolygon);
     }

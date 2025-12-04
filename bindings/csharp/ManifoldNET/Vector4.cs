@@ -7,27 +7,27 @@
 /// <param name="y"></param>
 /// <param name="z"></param>
 /// <param name="w"></param>
-public struct Vector4(float x, float y, float z, float w)
+public struct Vector4(double x, double y, double z, double w)
 {
     /// <summary>
     /// X value.
     /// </summary>
-    public float x = x;
+    public double x = x;
 
     /// <summary>
     /// Y value.
     /// </summary>
-    public float y = y;
+    public double y = y;
 
     /// <summary>
     /// Z Value.
     /// </summary>
-    public float z = z;
+    public double z = z;
 
     /// <summary>
     /// W value.
     /// </summary>
-    public float w = w;
+    public double w = w;
 
     /// <inheritdoc/>
     public readonly override string ToString()

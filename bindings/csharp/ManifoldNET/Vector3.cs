@@ -6,23 +6,23 @@
 /// <param name="x"></param>
 /// <param name="y"></param>
 /// <param name="z"></param>
-public struct Vector3(float x, float y, float z)
+public struct Vector3(double x, double y, double z)
 {
     /// <summary>
     /// X value.
     /// </summary>
-    public float x = x;
+    public double x = x;
 
     /// <summary>
     /// Y value.
     /// </summary>
-    public float y = y;
+    public double y = y;
 
     /// <summary>
     /// Z value.
     /// </summary>
-    public float z = z;
+    public double z = z;
 
     /// <inheritdoc/>
-     public readonly override string ToString() => $"{nameof(Vector3)}:{{x:{x}, y:{y}, z:{z}}}";
+    public readonly override string ToString() => $"{nameof(Vector3)}:{{x:{x}, y:{y}, z:{z}}}";
 }

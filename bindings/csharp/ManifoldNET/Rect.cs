@@ -21,7 +21,8 @@ public sealed class Rect : ManifoldObject
                 max.x,
                 max.y
             )
-        ) { }
+        )
+    { }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Rect"/> class with a specified pointer to unmanaged memory.
@@ -53,7 +54,7 @@ public sealed class Rect : ManifoldObject
     /// <summary>
     /// Gets the scale factor of the rectangle.
     /// </summary>
-    public float Scale => manifold_rect_scale(_pointer);
+    public double Scale => manifold_rect_scale(_pointer);
 
     ///<inheritdoc/>
     protected override void Delete(IntPtr pointer) => manifold_delete_rect(pointer);

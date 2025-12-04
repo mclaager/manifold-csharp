@@ -108,7 +108,7 @@ public class Bricks
             "bricks.glb",
             new ExportOptions()
             {
-                Material = new Material() { Color = new Vector4(0.2f, 0.2f, 0.2f, 0) }
+                Material = new Material() { Color = new Vector3(0.2f, 0.2f, 0.2f) }
             }
         );
     }

@@ -1,6 +1,5 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using static ManifoldNET.Import.Native;
@@ -27,7 +26,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <param name="z"></param>
     /// <param name="center">If it makes (0, 0) centers.</param>
     /// <returns></returns>
-    public static Manifold Cube(float x, float y, float z, bool center = false)
+    public static Manifold Cube(double x, double y, double z, bool center = false)
     {
         return ManifoldOp(mem => manifold_cube(mem, x, y, z, center ? 1 : 0));
     }
@@ -42,9 +41,9 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <param name="center"></param>
     /// <returns></returns>
     public static Manifold Cylinder(
-        float height,
-        float radiusLow,
-        float radiusHigh,
+        double height,
+        double radiusLow,
+        double radiusHigh,
         int circularSegments,
         bool center = false
     )
@@ -69,7 +68,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <param name="radius"></param>
     /// <param name="circularSegments"></param>
     /// <returns></returns>
-    public static Manifold Sphere(float radius, int circularSegments)
+    public static Manifold Sphere(double radius, int circularSegments)
     {
         return ManifoldOp(mem => manifold_sphere(mem, radius, circularSegments));
     }
@@ -84,7 +83,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <param name="smoothness"></param>
     /// <param name="nEdges"></param>
     /// <returns></returns>
-    public static Manifold Smooth(MeshGL mesh, ref int halfEdges, float[] smoothness, int nEdges)
+    public static Manifold Smooth(MeshGL mesh, ref int halfEdges, double[] smoothness, int nEdges)
     {
         ulong size = manifold_manifold_size();
         IntPtr mem = Marshal.AllocHGlobal((int)size);
@@ -130,11 +129,11 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <returns></returns>
     public static Manifold Extrude(
         Polygons crossSection,
-        float height,
+        double height,
         int slices,
-        float twistDegrees,
-        float scale_x = 1f,
-        float scale_y = 1f
+        double twistDegrees,
+        double scale_x = 1f,
+        double scale_y = 1f
     )
     {
         return ManifoldOp(mem =>
@@ -155,11 +154,12 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// </summary>
     /// <param name="crossSection"></param>
     /// <param name="circularSegments"></param>
+    /// <param name="revolve_degrees"></param>
     /// <returns></returns>
-    public static Manifold Revolve(Polygons crossSection, int circularSegments)
+    public static Manifold Revolve(Polygons crossSection, int circularSegments, double revolve_degrees)
     {
         return ManifoldOp(mem =>
-            manifold_revolve(mem, crossSection.GetPointer(), circularSegments)
+            manifold_revolve(mem, crossSection.GetPointer(), circularSegments, revolve_degrees)
         );
     }
 
@@ -170,7 +170,68 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <returns></returns>
     internal static Manifold Compose(ManifoldArray manifolds)
     {
-        return ManifoldOp(mem => manifold_compose(mem, manifolds.GetPointer()));
+        manifolds.GetPointer();
+        if (File.Exists("cpp_output.log")) File.Delete("cpp_output.log");
+        int size = (int)manifold_manifold_vec_size() + (int)manifold_manifold_size() * manifolds.Length;
+        byte[] byteArray = new byte[size];
+        IntPtr ptr = Marshal.AllocHGlobal(size);
+        try
+        {
+            Marshal.Copy(ptr, byteArray, 0, size);
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(ptr);
+        }
+
+        // Write byte output to file
+        using (StreamWriter sw = new StreamWriter("csharp_output.log"))
+        {
+            sw.WriteLine($"OUTPUT FOR COMPOSE");
+            sw.WriteLine($"Size of ManifoldArray: {size} bytes");
+            sw.WriteLine($"Length of ManifoldArray: {manifolds.Length}");
+            sw.Write("Hex dump of struct: ");
+            for (int i = 0; i < byteArray.Length; i++)
+            {
+                sw.Write($"{byteArray[i]:X2} ");
+                if ((i + 1) % 16 == 0) sw.WriteLine("\n  ");
+            }
+            sw.WriteLine();
+        }
+
+        var manifold = ManifoldOp(mem => manifold_compose(mem, manifolds.GetPointer()));
+
+        byteArray = new byte[(int)manifold_manifold_size()];
+        Marshal.Copy(manifold._pointer, byteArray, 0, (int)manifold_manifold_size());
+        using (StreamWriter sw = new StreamWriter("csharp_output.log", true))
+        {
+            sw.WriteLine($"Size of Manifold: {manifold_manifold_size()} bytes");
+            sw.WriteLine($"Vertex Count of Manifold: {manifold.VerticesNumber}");
+            sw.WriteLine($"Triangle Count of Manifold: {manifold.TriangleNumber}");
+            sw.WriteLine($"Edge Count of Manifold: {manifold.EdgeNumber}");
+            sw.WriteLine($"Bounding Box of Manifold: {manifold.BoundingBox}");
+            sw.Write("Hex dump of manifold: ");
+            for (int i = 0; i < byteArray.Length; i++)
+            {
+                sw.Write($"{byteArray[i]:X2} ");
+                if ((i + 1) % 16 == 0) sw.WriteLine("\n  ");
+            }
+            sw.WriteLine();
+            byteArray = new byte[(int)manifold_meshgl_size()];
+            Marshal.Copy(manifold.MeshGL.GetPointer(), byteArray, 0, (int)manifold_meshgl_size());
+            sw.WriteLine($"Mesh of Manifold size: {manifold_meshgl_size()} bytes");
+            sw.WriteLine($"Triangle Count of Manifold Mesh: {manifold.MeshGL.TriangleNumber}");
+            sw.WriteLine($"Vertex Count of Manifold Mesh: {manifold.MeshGL.VerticesNumber}");
+            sw.WriteLine($"Properties Count of Manifold Mesh: {manifold.MeshGL.PropertiesNumber}");
+            sw.WriteLine($"Vertex Properties Count of Manifold Mesh: {manifold.MeshGL.VerticesPropertiesLength}");
+            for (int i = 0; i < byteArray.Length; i++)
+            {
+                sw.Write($"{byteArray[i]:X2} ");
+                if ((i + 1) % 16 == 0) sw.WriteLine("\n  ");
+            }
+        }
+
+        return manifold;
     }
 
     /// <summary>
@@ -250,17 +311,17 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <summary>
     /// The number of vertices in the Manifold.
     /// </summary>
-    public int VerticesNumber => manifold_num_vert(_pointer);
+    public ulong VerticesNumber => manifold_num_vert(_pointer);
 
     /// <summary>
     /// The number of edges in the Manifold.
     /// </summary>
-    public int EdgeNumber => manifold_num_edge(_pointer);
+    public ulong EdgeNumber => manifold_num_edge(_pointer);
 
     /// <summary>
     /// The number of triangles in the Manifold.
     /// </summary>
-    public int TriangleNumber => manifold_num_tri(_pointer);
+    public ulong TriangleNumber => manifold_num_tri(_pointer);
 
     /// <summary>
     /// The genus is a topological property of the manifold, representing the number
@@ -272,22 +333,18 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <summary>
     /// Returns the surface area and volume of the manifold.
     /// </summary>
-    public ManifoldProperties Properties => manifold_get_properties(_pointer);
+    public double GetVolume() => manifold_volume(_pointer);
+
+    /// <summary>
+    /// Returns the surface area and volume of the manifold.
+    /// </summary>
+    public double GetSurfaceArea() => manifold_surface_area(_pointer);
 
     /// <summary>
     /// Returns the axis-aligned bounding box of all the Manifold's vertices.
     /// </summary>
     public BoundingBox BoundingBox =>
         new(manifold_bounding_box(Marshal.AllocHGlobal((int)manifold_box_size()), _pointer));
-
-    /// <summary>
-    /// Returns the precision of this Manifold's vertices, which tracks the
-    /// approximate rounding error over all the transforms and operations that have
-    /// led to this state.Any triangles that are collinear within this precision are
-    /// considered degenerate and removed. This is the value of epsilon; defining
-    /// <see href="https://github.com/elalish/manifold/wiki/Manifold-Library#definition-of-%CE%B5-valid">epsilon;-valid</see>
-    /// </summary>
-    public float Precision => manifold_precision(_pointer);
 
     /// <summary>
     /// Returns the first of n sequential new unique mesh IDs for marking sets of
@@ -455,10 +512,10 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// direction of the normal vector.</param>
     /// <returns></returns>
     public (Manifold, Manifold) SplitByPlane(
-        float normalX,
-        float normalY,
-        float normalZ,
-        float offset
+        double normalX,
+        double normalY,
+        double normalZ,
+        double offset
     )
     {
         return ManifoldOp2(
@@ -472,7 +529,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// </summary>
     /// <param name="height">Slice height.</param>
     /// <returns>A new <see cref="CrossSection"/></returns>
-    public CrossSection Slice(float height)
+    public CrossSection Slice(double height)
     {
         return CrossSectionOp(mem => manifold_slice(mem, _pointer, height));
     }
@@ -509,7 +566,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// Move this Manifold in space. This operation can be chained. Transforms are
     /// combined and applied lazily.
     /// </summary>
-    public Manifold Translate(float x, float y, float z)
+    public Manifold Translate(double x, double y, double z)
     {
         return ManifoldOp(mem => manifold_translate(mem, _pointer, x, y, z));
     }
@@ -526,7 +583,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <param name="y">yDegrees Second rotation, degrees about the Y-axis.</param>
     /// <param name="z">zDegrees Third rotation, degrees about the Z-axis.</param>
     /// <returns></returns>
-    public Manifold Rotate(float x, float y, float z)
+    public Manifold Rotate(double x, double y, double z)
     {
         return ManifoldOp(mem => manifold_rotate(mem, _pointer, x, y, z));
     }
@@ -535,7 +592,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// Scale this Manifold in space. This operation can be chained. Transforms are
     /// combined and applied lazily.
     /// </summary>
-    public Manifold Scale(float x, float y, float z)
+    public Manifold Scale(double x, double y, double z)
     {
         return ManifoldOp(mem => manifold_scale(mem, _pointer, x, y, z));
     }
@@ -546,18 +603,18 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// chained.Transforms are combined and applied lazily.
     /// </summary>
     public Manifold Transform(
-        float x1,
-        float y1,
-        float z1,
-        float x2,
-        float y2,
-        float z2,
-        float x3,
-        float y3,
-        float z3,
-        float x4,
-        float y4,
-        float z4
+        double x1,
+        double y1,
+        double z1,
+        double x2,
+        double y2,
+        double z2,
+        double x3,
+        double y3,
+        double z3,
+        double x4,
+        double y4,
+        double z4
     )
     {
         return ManifoldOp(mem =>
@@ -574,7 +631,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <param name="nx">X value of the normal vector of the plane to be mirrored over.</param>
     /// <param name="ny">Y value of the normal vector of the plane to be mirrored over</param>
     /// <param name="nz">Z value of the normal vector of the plane to be mirrored over</param>
-    public Manifold Mirror(float nx, float ny, float nz)
+    public Manifold Mirror(double nx, double ny, double nz)
     {
         return ManifoldOp(mem => manifold_rotate(mem, _pointer, nx, ny, nz));
     }
@@ -587,7 +644,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <param name="z"></param>
     /// <returns></returns>
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    public delegate Vector3 ManifoldVec3Delegate(float x, float y, float z);
+    public delegate Vector3 ManifoldVec3Delegate(double x, double y, double z);
 
     /// <summary>
     /// This function does not change the topology, but allows the vertices to be
@@ -606,7 +663,7 @@ public sealed unsafe partial class Manifold : ManifoldObject
     /// <inheritdoc/>
     public override string ToString()
     {
-        return $"{nameof(Manifold)}:{{Triangles: {MeshGL.TriangleNumber}, BoundingBox:{BoundingBox.Size}, Volume:{Properties.volume}, Genus:{Genus}}}";
+        return $"{nameof(Manifold)}:{{Triangles: {MeshGL.TriangleNumber}, BoundingBox:{BoundingBox.Size}, Genus:{Genus}}}";
     }
 
     ///<inheritdoc/>

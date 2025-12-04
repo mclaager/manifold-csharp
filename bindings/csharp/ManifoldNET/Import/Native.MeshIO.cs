@@ -8,20 +8,13 @@ internal static unsafe partial class Native
     public static extern IntPtr manifold_material(IntPtr mem);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void manifold_material_set_roughness(IntPtr mat, float roughness);
+    public static extern void manifold_material_set_roughness(IntPtr mat, double roughness);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void manifold_material_set_metalness(IntPtr mat, float metalness);
+    public static extern void manifold_material_set_metalness(IntPtr mat, double metalness);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void manifold_material_set_color(IntPtr mat, Vector4 color);
-
-    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void manifold_material_set_vert_color(
-        IntPtr mat,
-        [In] Vector4[]? vert_color,
-        ulong n_vert
-    );
+    public static extern void manifold_material_set_color(IntPtr mat, Vector3 color);
     #endregion
 
     #region Export options
@@ -52,7 +45,7 @@ internal static unsafe partial class Native
     public static extern ulong manifold_material_size();
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern nuint mesh_export_options_size();
+    public static extern nuint manifold_export_options_size();
     #endregion
 
     #region Memory free and destruction

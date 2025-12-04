@@ -28,7 +28,7 @@ public class PolygonsTests
         Assert.Equal(excepted.Count(), actual.Count());
 
         var count = excepted.Count();
-        for (int i = 0; i < (int)count; i++)
+        for (ulong i = 0; i < count; i++)
         {
             Assert.Equal(excepted[i], actual[i]);
         }

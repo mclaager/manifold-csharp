@@ -18,7 +18,7 @@ internal static unsafe partial class Native
     public static extern IntPtr manifold_manifold_vec_get(IntPtr mem, IntPtr ms, ulong idx);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void manifold_manifold_vec_set(IntPtr ms, int idx, IntPtr m);
+    public static extern void manifold_manifold_vec_set(IntPtr ms, ulong idx, IntPtr m);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern void manifold_manifold_vec_push_back(IntPtr ms, IntPtr m);

@@ -4,14 +4,12 @@ namespace ManifoldNETTests.Samples;
 
 public class GyroidModule
 {
-    public static float Gyroid(float x, float y, float z)
+    public static double Gyroid(double x, double y, double z)
     {
         double xi = x - Math.PI / 4f;
         double yi = y - Math.PI / 4f;
         double zi = z - Math.PI / 4f;
-        return (float)(
-            Math.Cos(xi) * Math.Sin(yi) + Math.Cos(yi) * Math.Sin(zi) + Math.Cos(zi) * Math.Sin(xi)
-        );
+        return Math.Cos(xi) * Math.Sin(yi) + Math.Cos(yi) * Math.Sin(zi) + Math.Cos(zi) * Math.Sin(xi);
     }
 
     public static Manifold GyroidLevelSet(float level, float period, float size, int n) =>
@@ -25,7 +23,7 @@ public class GyroidModule
                     ),
                     period / n,
                     level,
-                    true
+                    0.01f // TODO: Add actual tolerance
                 )
             )
             .Scale(size / period, size / period, size / period);

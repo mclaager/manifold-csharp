@@ -13,5 +13,5 @@ internal static unsafe partial class Native
     public static extern ulong manifold_simple_polygon_length(IntPtr p);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Vector2 manifold_simple_polygon_get_point(IntPtr p, int idx);
+    public static extern Vector2 manifold_simple_polygon_get_point(IntPtr p, ulong idx);
 }

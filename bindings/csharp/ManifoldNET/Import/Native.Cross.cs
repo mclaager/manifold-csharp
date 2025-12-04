@@ -35,10 +35,10 @@ internal unsafe partial class Native
     public static extern ulong manifold_cross_section_vec_length(IntPtr csv);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_cross_section_vec_get(IntPtr mem, IntPtr csv, int idx);
+    public static extern IntPtr manifold_cross_section_vec_get(IntPtr mem, IntPtr csv, ulong idx);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void manifold_cross_section_vec_set(IntPtr csv, int idx, IntPtr cs);
+    public static extern void manifold_cross_section_vec_set(IntPtr csv, ulong idx, IntPtr cs);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern void manifold_cross_section_vec_push_back(IntPtr csv, IntPtr cs);
@@ -46,15 +46,15 @@ internal unsafe partial class Native
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_cross_section_square(
         IntPtr mem,
-        float x,
-        float y,
+        double x,
+        double y,
         int center
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_cross_section_circle(
         IntPtr mem,
-        float radius,
+        double radius,
         int circular_segments
     );
 
@@ -98,39 +98,39 @@ internal unsafe partial class Native
     public static extern IntPtr manifold_cross_section_translate(
         IntPtr mem,
         IntPtr cs,
-        float x,
-        float y
+        double x,
+        double y
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr manifold_cross_section_rotate(IntPtr mem, IntPtr cs, float deg);
+    public static extern IntPtr manifold_cross_section_rotate(IntPtr mem, IntPtr cs, double deg);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_cross_section_scale(
         IntPtr mem,
         IntPtr cs,
-        float x,
-        float y
+        double x,
+        double y
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_cross_section_mirror(
         IntPtr mem,
         IntPtr cs,
-        float ax_x,
-        float ax_y
+        double ax_x,
+        double ax_y
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr manifold_cross_section_transform(
         IntPtr mem,
         IntPtr cs,
-        float x1,
-        float y1,
-        float x2,
-        float y2,
-        float x3,
-        float y3
+        double x1,
+        double y1,
+        double x2,
+        double y2,
+        double x3,
+        double y3
     );
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
@@ -154,10 +154,10 @@ internal unsafe partial class Native
     public static extern double manifold_cross_section_area(IntPtr cs);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int manifold_cross_section_num_vert(IntPtr cs);
+    public static extern ulong manifold_cross_section_num_vert(IntPtr cs);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int manifold_cross_section_num_contour(IntPtr cs);
+    public static extern ulong manifold_cross_section_num_contour(IntPtr cs);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern int manifold_cross_section_is_empty(IntPtr cs);

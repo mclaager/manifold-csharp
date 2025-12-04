@@ -89,7 +89,8 @@ internal sealed class ManifoldArray : ManifoldObject, IEnumerable<Manifold>
                 Marshal.AllocHGlobal((int)manifold_manifold_vec_size()),
                 (ulong)size
             )
-        ) { }
+        )
+    { }
 
     /// <summary>
     /// Create <see cref="ManifoldArray"/> from a list.
@@ -117,12 +118,12 @@ internal sealed class ManifoldArray : ManifoldObject, IEnumerable<Manifold>
     {
         get
         {
-            ulong size = manifold_manifold_vec_size();
+            ulong size = manifold_manifold_size(); // Unsure if original ulong size = manifold_manifold_vec_size(); was correct
             IntPtr mem = Marshal.AllocHGlobal((int)size);
             IntPtr manifoldPointer = manifold_manifold_vec_get(mem, _pointer, (ulong)index);
             return new Manifold(manifoldPointer);
         }
-        set => manifold_manifold_vec_set(_pointer, index, value.GetPointer());
+        set => manifold_manifold_vec_set(_pointer, (ulong)index, value.GetPointer());
     }
 
     /// <summary>
@@ -131,7 +132,7 @@ internal sealed class ManifoldArray : ManifoldObject, IEnumerable<Manifold>
     public int Length => (int)manifold_manifold_vec_length(_pointer);
 
     /// <summary>
-    /// Not work? How to use?
+    /// Not work? How to use? TODO: This is Reserve, not Reverse
     /// </summary>
     internal void Reverse() => manifold_manifold_vec_reserve(_pointer, (ulong)Length);
 

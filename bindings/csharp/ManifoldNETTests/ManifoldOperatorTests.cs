@@ -10,8 +10,8 @@ public partial class ManifoldOperatorTests
 
         var result = c1 + c2;
         Assert.NotNull(result);
-        Assert.Equal(1.875f, result.Properties.volume);
-        Assert.Equal(10.5f, result.Properties.surface_area);
+        Assert.Equal(1.875f, result.GetVolume());
+        Assert.Equal(10.5f, result.GetSurfaceArea());
     }
 
     [Fact]
@@ -22,8 +22,8 @@ public partial class ManifoldOperatorTests
 
         var result = c1 - c2;
         Assert.NotNull(result);
-        Assert.Equal(0.875f, result.Properties.volume);
-        Assert.Equal(6f, result.Properties.surface_area);
+        Assert.Equal(0.875f, result.GetVolume());
+        Assert.Equal(6f, result.GetSurfaceArea());
     }
 
     [Fact]
@@ -34,7 +34,7 @@ public partial class ManifoldOperatorTests
 
         var result = c1 & c2;
         Assert.NotNull(result);
-        Assert.Equal(0.125f, result.Properties.volume);
-        Assert.Equal(1.5f, result.Properties.surface_area);
+        Assert.Equal(0.125f, result.GetVolume());
+        Assert.Equal(1.5f, result.GetSurfaceArea());
     }
 }

@@ -73,8 +73,8 @@ public class CrossSectionTests
         Assert.NotNull(cs);
         Assert.Equal(2d, cs.Area);
         Assert.False(cs.IsEmpty);
-        Assert.Equal(1, cs.ContourNumber);
-        Assert.Equal(4, cs.VerticesNumber);
+        Assert.Equal((ulong)1, cs.ContourNumber);
+        Assert.Equal((ulong)4, cs.VerticesNumber);
     }
 
     [Fact]
@@ -83,8 +83,8 @@ public class CrossSectionTests
         CrossSection cs = CrossSection.Circle(1, 3);
         Assert.NotNull(cs);
         Assert.False(cs.IsEmpty);
-        Assert.Equal(1, cs.ContourNumber);
-        Assert.Equal(3, cs.VerticesNumber);
+        Assert.Equal((ulong)1, cs.ContourNumber);
+        Assert.Equal((ulong)3, cs.VerticesNumber);
     }
 
     [Fact]
@@ -98,8 +98,8 @@ public class CrossSectionTests
         Assert.NotNull(cs3);
         Assert.Equal(2, cs3.Area);
         Assert.False(cs3.IsEmpty);
-        Assert.Equal(1, cs3.ContourNumber);
-        Assert.Equal(4, cs3.VerticesNumber);
+        Assert.Equal((ulong)1, cs3.ContourNumber);
+        Assert.Equal((ulong)4, cs3.VerticesNumber);
     }
 
     [Fact]
@@ -113,8 +113,8 @@ public class CrossSectionTests
         Assert.NotNull(cs3);
         Assert.Equal(14, cs3.Area);
         Assert.False(cs3.IsEmpty);
-        Assert.Equal(1, cs3.ContourNumber);
-        Assert.Equal(7, cs3.VerticesNumber);
+        Assert.Equal((ulong)1, cs3.ContourNumber);
+        Assert.Equal((ulong)7, cs3.VerticesNumber);
     }
 
     [Fact]
